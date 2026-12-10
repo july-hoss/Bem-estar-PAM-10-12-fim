@@ -1,0 +1,23 @@
+EQUILIBRA — PROJETO PARA MONACA
+
+Este projeto foi organizado no formato básico de um aplicativo Cordova/Monaca.
+
+COMO USAR NO MONACA
+1. Baixe e extraia o arquivo ZIP.
+2. Entre no Monaca (https://monaca.io/).
+3. Crie um projeto Cordova em branco ou use a opção de importar projeto, se disponível no seu painel.
+4. Envie a pasta www e o arquivo config.xml para a raiz do projeto Monaca, mantendo a estrutura:
+   - config.xml
+   - www/index.html
+5. Execute no preview do Monaca ou faça o build para testar no dispositivo.
+
+O QUE O PROJETO TEM
+- Interface em português do Brasil.
+- Lista simples de tarefas.
+- Temporizador de foco de 25 minutos.
+- Registro de humor.
+- Lista de hábitos saudáveis.
+
+OBSERVAÇÃO
+É um protótipo front-end. As tarefas e marcações ficam apenas durante a sessão e não são salvas em banco de dados.
+Não precisa instalar plugins Cordova para as funções atuais.

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#477b63">
+<title>Equilibra</title>
+<style>
+:root{--verde:#477b63;--fundo:#f4f7f3;--texto:#26372e;--cinza:#718078;--borda:#e4ebe5;--branco:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:16px Arial,sans-serif}
+header{background:var(--verde);color:white;padding:22px 18px 25px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}header p{margin:6px 0 0;font-size:14px;opacity:.9}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:white;border:1px solid var(--borda);border-radius:15px;padding:17px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 7px}
+.sub{color:var(--cinza);font-size:13px;margin:0 0 14px}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--borda);border-radius:9px;font-size:15px}
+button{border:0;border-radius:9px;background:var(--verde);color:white;padding:11px 14px;font-size:15px;font-weight:bold}
+button:active{opacity:.8}
+.add{display:flex;gap:8px}.add input{flex:1;min-width:0}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--borda)}
+li:last-child{border:0}
+li input{width:18px;height:18px;accent-color:var(--verde)}
+li span{flex:1;overflow-wrap:anywhere}
+li.feita span{text-decoration:line-through;color:#9aa59e}
+.resumo{display:flex;justify-content:space-between;gap:10px;text-align:center}
+.resumo div{flex:1;background:#edf4ee;border-radius:11px;padding:12px 5px}
+.numero{display:block;font-size:22px;font-weight:bold;color:var(--verde)}
+.resumo small{font-size:11px;color:var(--cinza)}
+.timer{text-align:center}
+.relogio{font-size:45px;font-weight:bold;margin:12px 0;color:var(--verde)}
+.acoes{display:flex;justify-content:center;gap:9px}
+.secundario{background:#e7f0e9;color:var(--verde)}
+.humor{display:flex;gap:7px}.humor button{flex:1;background:#edf4ee;color:var(--texto);font-size:20px;padding:10px 4px}
+.humor button.ativo{background:#cfe3d3;outline:2px solid var(--verde)}
+.humor small{display:block;font-size:10px;font-weight:normal}
+.habito{display:flex;align-items:center;gap:9px;padding:9px 0}.habito input{width:18px;height:18px;accent-color:var(--verde)}
+.mensagem{font-size:13px;color:var(--cinza);margin:12px 0 0}
+footer{text-align:center;color:var(--cinza);font-size:12px;padding:8px 10px 25px}
+@media(min-width:600px){main{padding-top:22px}.duas-colunas{display:grid;grid-template-columns:1fr 1fr;gap:14px}.duas-colunas .card{margin-bottom:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Equilibra 🌿</h1>
+  <p>Organize seu tempo e cuide de você.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Meu dia</h2>
+    <p class="sub" id="dataHoje">Vamos fazer o nosso melhor, um passo de cada vez.</p>
+    <div class="resumo">
+      <div><span class="numero" id="tarefasFeitas">0/0</span><small>Tarefas feitas</small></div>
+      <div><span class="numero" id="habitosFeitos">0/3</span><small>Hábitos feitos</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Minhas tarefas</h2>
+    <p class="sub">Adicione o que precisa fazer hoje.</p>
+    <form class="add" id="formTarefa">
+      <input type="text" id="novaTarefa" placeholder="Digite uma tarefa" required>
+      <button type="submit">Adicionar</button>
+    </form>
+    <ul id="listaTarefas" style="margin-top:10px">
+      <li><input type="checkbox"><span>Organizar minhas prioridades</span></li>
+      <li><input type="checkbox"><span>Estudar ou trabalhar</span></li>
+      <li><input type="checkbox"><span>Fazer uma pausa</span></li>
+    </ul>
+    <p class="mensagem" id="progresso">Marque as tarefas quando terminar.</p>
+  </section>
+
+  <div class="duas-colunas">
+    <section class="card timer">
+      <h2>Tempo de foco</h2>
+      <p class="sub">Reserve um tempo para se concentrar.</p>
+      <div class="relogio" id="relogio">25:00</div>
+      <div class="acoes">
+        <button id="iniciar">Começar</button>
+        <button class="secundario" id="reiniciar">Reiniciar</button>
+      </div>
+      <p class="mensagem" id="estadoTimer">Depois, faça uma pausa.</p>
+    </section>
+
+    <section class="card">
+      <h2>Como estou hoje?</h2>
+      <p class="sub">Escolha como está se sentindo.</p>
+      <div class="humor">
+        <button type="button" data-humor="Feliz">😊<small>Feliz</small></button>
+        <button type="button" data-humor="Bem">🙂<small>Bem</small></button>
+        <button type="button" data-humor="Cansado">😮‍💨<small>Cansado</small></button>
+      </div>
+      <p class="mensagem" id="respostaHumor">Seu bem-estar é importante. 💚</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Hábitos saudáveis</h2>
+    <p class="sub">Pequenas atitudes fazem diferença.</p>
+    <label class="habito"><input type="checkbox"> Beber água</label>
+    <label class="habito"><input type="checkbox"> Movimentar o corpo</label>
+    <label class="habito"><input type="checkbox"> Descansar um pouco</label>
+  </section>
+  <footer>Equilibra • Seu tempo também merece cuidado.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('dataHoje').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+function atualizar(){
+ const tarefas=[...$('listaTarefas').querySelectorAll('li')];
+ const feitas=tarefas.filter(li=>li.querySelector('input').checked).length;
+ $('tarefasFeitas').textContent=feitas+'/'+tarefas.length;
+ $('progresso').textContent=feitas===tarefas.length?'Parabéns! Você concluiu tudo!':feitas+' de '+tarefas.length+' tarefas concluídas.';
+ const habitos=[...document.querySelectorAll('.habito input')];
+ $('habitosFeitos').textContent=habitos.filter(x=>x.checked).length+'/3';
+}
+$('listaTarefas').addEventListener('change',e=>{
+ if(e.target.type==='checkbox')e.target.parentElement.classList.toggle('feita',e.target.checked);
+ atualizar();
+});
+$('formTarefa').addEventListener('submit',e=>{
+ e.preventDefault();const texto=$('novaTarefa').value.trim();if(!texto)return;
+ const li=document.createElement('li'),cb=document.createElement('input'),span=document.createElement('span');
+ cb.type='checkbox';span.textContent=texto;li.append(cb,span);$('listaTarefas').append(li);
+ $('novaTarefa').value='';atualizar();
+});
+document.querySelectorAll('.habito input').forEach(x=>x.addEventListener('change',atualizar));
+document.querySelectorAll('[data-humor]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-humor]').forEach(x=>x.classList.remove('ativo'));
+ btn.classList.add('ativo');$('respostaHumor').textContent='Hoje você está se sentindo: '+btn.dataset.humor+'. Cuide de você! 💚';
+}));
+let restante=1500,intervalo=null;
+function mostrarTempo(){const m=String(Math.floor(restante/60)).padStart(2,'0'),s=String(restante%60).padStart(2,'0');$('relogio').textContent=m+':'+s;}
+$('iniciar').addEventListener('click',()=>{
+ if(intervalo){clearInterval(intervalo);intervalo=null;$('iniciar').textContent='Continuar';$('estadoTimer').textContent='Tem uma pausa quando precisar.';return;}
+ $('iniciar').textContent='Pausar';$('estadoTimer').textContent='Foco no que importa!';
+ intervalo=setInterval(()=>{
+  restante--;mostrarTempo();
+  if(restante<=0){clearInterval(intervalo);intervalo=null;restante=1500;mostrarTempo();$('iniciar').textContent='Começar';$('estadoTimer').textContent='Muito bem! Hora de descansar.';}
+ },1000);
+});
+$('reiniciar').addEventListener('click',()=>{
+ clearInterval(intervalo);intervalo=null;restante=1500;mostrarTempo();$('iniciar').textContent='Começar';$('estadoTimer').textContent='Pronto para começar de novo.';
+});
+atualizar();mostrarTempo();
+</script>
+</body>
+</html>
